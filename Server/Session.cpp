@@ -93,7 +93,7 @@ void Battlenet::Session::LogUnhandledPacket(PacketHeader const& header)
     TC_LOG_DEBUG("session.packets", "%s Received unhandled packet %s", GetClientInfo().c_str(), sPacketManager.GetClientPacketName(header));
 }
 
-void Battlenet::Session::HandleLogonRequest(Authentication::LogonRequest const& logonRequest)
+void Battlenet::Session::HandleLogonRequest(Authentication::LogonRequest3 const& logonRequest)
 {
     // Verify that this IP is not in the ip_banned table
     LoginDatabase.Execute(LoginDatabase.GetPreparedStatement(LOGIN_DEL_EXPIRED_IP_BANS));
