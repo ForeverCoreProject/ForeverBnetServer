@@ -15,25 +15,19 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef PresencePackets_h__
-#define PresencePackets_h__
+#include "AuthenticationService.h"
+#include "Session.h"
 
-#include "PacketsBase.h"
-
-namespace Battlenet
+Battlenet::Services::Authentication::Authentication(Session* session) : AuthenticationService(session)
 {
-    namespace Presence
-    {
-        enum Opcode
-        {
-            CMSG_UPDATE_REQUEST         = 0x0,  // Not implemented
-            CMSG_STATISTIC_SUBSCRIBE    = 0x2,  // Not implemented
-
-            SMSG_UPDATE_NOTIFY          = 0x0,  // Not implemented
-            SMSG_FIELD_SPEC_ANNOUNCE    = 0x1,  // Not implemented
-            SMSG_STATISTICS_UPDATE      = 0x3   // Not implemented
-        };
-    }
 }
 
-#endif // PresencePackets_h__
+uint32 Battlenet::Services::Authentication::HandleLogon(authentication::v1::LogonRequest const* request, NoData* /*respons*/)
+{
+    return _session->HandleLogon(request);
+}
+
+uint32 Battlenet::Services::Authentication::HandleVerifyWebCredentials(authentication::v1::VerifyWebCredentialsRequest const* request, NoData* /*respons*/)
+{
+    return _session->HandleVerifyWebCredentials(request);
+}

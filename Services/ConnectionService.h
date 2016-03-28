@@ -15,28 +15,32 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef AchievementPackets_h__
-#define AchievementPackets_h__
+#ifndef ConnectionService_h__
+#define ConnectionService_h__
 
-#include "PacketsBase.h"
+#include "Common.h"
+#include "Service.h"
+#include "connection_service.pb.h"
 
 namespace Battlenet
 {
-    namespace Achievement
-    {
-        enum Opcode
-        {
-            CMSG_LISTEN_REQUEST             = 0x0,  // Not implemented
-            CMSG_CRITERIA_FLUSH_REQUEST     = 0x3,  // Not implemented
-            CMSG_CHANGE_TROPHY_CASE_REQUEST = 0x5,  // Not implemented
+    class Session;
 
-            SMSG_DATA                       = 0x2,  // Not implemented
-            SMSG_CRITERIA_FLUSH_RESPONSE    = 0x3,  // Not implemented
-            SMSG_ACHIEVEMENT_HANDLE_UPDATE  = 0x4,  // Not implemented
-            SMSG_CHANGE_TROPHY_CASE_RESULT  = 0x6   // Not implemented
+    namespace Services
+    {
+        class Connection : public Service<connection::v1::ConnectionService>
+        {
+            typedef Service<connection::v1::ConnectionService> ConnectionService;
+
+        public:
+            Connection(Session* session);
+
+            uint32 HandleConnect(connection::v1::ConnectRequest const* request, connection::v1::ConnectResponse* respons) override;
+            uint32 HandleKeepAlive(NoData const* request) override;
+            uint32 HandleRequestDisconnect(connection::v1::DisconnectRequest const* request) override;
+
         };
     }
 }
 
-#endif // AchievementPackets_h__
-
+#endif // ConnectionService_h__

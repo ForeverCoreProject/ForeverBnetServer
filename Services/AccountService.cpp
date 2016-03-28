@@ -15,32 +15,19 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#include "Packets.h"
+#include "AccountService.h"
 #include "Session.h"
-#include <sstream>
 
-std::string Battlenet::PacketHeader::ToString() const
+Battlenet::Services::Account::Account(Session* session) : AccountService(session)
 {
-    std::ostringstream stream;
-    stream << "Battlenet::PacketHeader" << std::endl;
-    APPEND_FIELD(stream, Command);
-    APPEND_FIELD(stream, Channel);
-    return stream.str();
 }
 
-Battlenet::ServerPacket::ServerPacket(PacketHeader const& header) : Packet(header, *new BitStream())
+uint32 Battlenet::Services::Account::HandleGetAccountState(account::v1::GetAccountStateRequest const* request, account::v1::GetAccountStateResponse* response)
 {
-    _stream.Write(header.Command, 6);
-    _stream.Write(1, 1);
-    _stream.Write(header.Channel, 4);
+    return _session->HandleGetAccountState(request, response);
 }
 
-Battlenet::ServerPacket::~ServerPacket()
+uint32 Battlenet::Services::Account::HandleGetGameAccountState(account::v1::GetGameAccountStateRequest const* request, account::v1::GetGameAccountStateResponse* response)
 {
-    delete &_stream;
-}
-
-void Battlenet::ClientPacket::CallHandler(Session* session)
-{
-    session->LogUnhandledPacket(GetHeader());
+    return _session->HandleGetGameAccountState(request, response);
 }

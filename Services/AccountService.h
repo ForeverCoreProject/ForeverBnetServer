@@ -15,22 +15,30 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef BattlenetPacketCrypt_h__
-#define BattlenetPacketCrypt_h__
+#ifndef AccountService_h__
+#define AccountService_h__
 
-#include "PacketCrypt.h"
-
-class BigNumber;
+#include "Common.h"
+#include "Service.h"
+#include "account_service.pb.h"
 
 namespace Battlenet
 {
-    class PacketCrypt : public ::PacketCrypt
+    class Session;
+
+    namespace Services
     {
+        class Account : public Service<account::v1::AccountService>
+        {
+            typedef Service<account::v1::AccountService> AccountService;
+
         public:
-            PacketCrypt();
+            Account(Session* session);
 
-            void Init(BigNumber* K) override;
-    };
+            uint32 HandleGetAccountState(account::v1::GetAccountStateRequest const* request, account::v1::GetAccountStateResponse* response) override;
+            uint32 HandleGetGameAccountState(account::v1::GetGameAccountStateRequest const* request, account::v1::GetGameAccountStateResponse* response) override;
+        };
+    }
 }
-#endif // BattlenetPacketCrypt_h__
 
+#endif // AccountService_h__

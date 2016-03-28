@@ -15,21 +15,30 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef SupportPackets_h__
-#define SupportPackets_h__
+#ifndef AuthenticationService_h__
+#define AuthenticationService_h__
 
-#include "PacketsBase.h"
+#include "Common.h"
+#include "Service.h"
+#include "authentication_service.pb.h"
 
 namespace Battlenet
 {
-    namespace Support
+    class Session;
+
+    namespace Services
     {
-        enum Opcode
+        class Authentication : public Service<authentication::v1::AuthenticationService>
         {
-            CMSG_COMPLAINT_REQUEST      = 0x0,  // Deprecated in client
-            CMSG_COMPLAINT_REQUEST_2    = 0x1   // Not implemented
+            typedef Service<authentication::v1::AuthenticationService> AuthenticationService;
+
+        public:
+            Authentication(Session* session);
+
+            uint32 HandleLogon(authentication::v1::LogonRequest const* request, NoData* respons) override;
+            uint32 HandleVerifyWebCredentials(authentication::v1::VerifyWebCredentialsRequest const* request, NoData* respons) override;
         };
     }
 }
 
-#endif // SupportPackets_h__
+#endif // AuthenticationService_h__

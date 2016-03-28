@@ -15,16 +15,20 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#include "BitStream.h"
+#ifndef SslContext_h__
+#define SslContext_h__
 
-template<>
-bool Battlenet::BitStream::Read<bool>(uint32 /*bitCount*/)
+#include <boost/asio/ssl/context.hpp>
+
+namespace Battlenet
 {
-    return Read<uint8>(1) != 0;
+    class SslContext
+    {
+    public:
+        static bool Initialize();
+
+        static boost::asio::ssl::context& instance();
+    };
 }
 
-template<>
-void Battlenet::BitStream::Write<bool>(bool value, uint32 /*bitCount*/)
-{
-    Write<uint8>(value ? 1 : 0, 1);
-}
+#endif // SslContext_h__
