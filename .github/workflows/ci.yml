@@ -1,0 +1,77 @@
+# Builds the login server the way it ships: TrinityForeverCore/ForeverCore with this repository at src/server/bnetserver.
+# CORE_REF picks the core commit; main by default.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      core_ref:
+        description: "TrinityForeverCore/ForeverCore ref to build against"
+        default: main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    env:
+      CORE_REF: ${{ inputs.core_ref || 'main' }}
+    steps:
+    - name: Check out core
+      uses: actions/checkout@v7
+      with:
+        repository: TrinityForeverCore/ForeverCore
+        ref: ${{ env.CORE_REF }}
+    # A core from before the split still carries its own copy of the folder
+    - name: Clear the core's bnetserver folder
+      run: rm -rf src/server/bnetserver
+    - name: Check out the login server into src/server/bnetserver
+      uses: actions/checkout@v7
+      with:
+        path: src/server/bnetserver
+    - name: Set reusable strings
+      id: strings
+      shell: bash
+      run: |
+        echo "build-start=$EPOCHSECONDS" >> "$GITHUB_OUTPUT"
+        echo "build-output-dir=${{ github.workspace }}/bin" >> "$GITHUB_OUTPUT"
+        echo "ccache-key-prefix=bnet-ubuntu-gcc-13-${{ github.base_ref || github.ref_name }}" >> "$GITHUB_OUTPUT"
+    - name: Dependencies
+      run: |
+        sudo apt-get update && sudo apt-get install -yq ccache libboost-dev libboost-filesystem-dev libboost-locale-dev libboost-program-options-dev libboost-regex-dev libboost-thread-dev libssl-dev libreadline-dev zlib1g-dev libbz2-dev
+    - name: Restore ccache
+      uses: actions/cache@v6
+      with:
+        path: ${{ github.workspace }}/.ccache
+        key: ${{ steps.strings.outputs.ccache-key-prefix }}-${{ github.sha }}
+        restore-keys: |
+          ${{ steps.strings.outputs.ccache-key-prefix }}-
+          bnet-ubuntu-gcc-13-main-
+    - name: Setup
+      env:
+        CMAKE_BUILD_TYPE: Debug
+        CMAKE_C_COMPILER_LAUNCHER: ccache
+        CMAKE_CXX_COMPILER_LAUNCHER: ccache
+        CC: /usr/bin/gcc-13
+        CXX: /usr/bin/g++-13
+      run: >
+        cmake -GNinja -S ${{ github.workspace }} -B ${{ steps.strings.outputs.build-output-dir }}
+        -DWITH_WARNINGS=1 -DWITH_WARNINGS_AS_ERRORS=1 -DWITH_COREDEBUG=0 -DUSE_COREPCH=0 -DUSE_SCRIPTPCH=0 -DTOOLS=0 -DSCRIPTS=none -DSERVERS=1 -DNOJEM=0
+        -DCMAKE_C_FLAGS_DEBUG="-DNDEBUG -g0" -DCMAKE_CXX_FLAGS_DEBUG="-DNDEBUG -g0"
+    - name: Build
+      env:
+        CCACHE_BASEDIR: ${{ github.workspace }}
+        CCACHE_DIR: ${{ github.workspace }}/.ccache
+        CCACHE_CPP2: 1
+      run: |
+        ccache -z
+        cmake --build ${{ steps.strings.outputs.build-output-dir }} --target bnetserver
+        ccache -s
+        ccache --evict-older-than $(($EPOCHSECONDS - ${{ steps.strings.outputs.build-start }}))s
+    - name: Check executable
+      run: |
+        "$(find ${{ steps.strings.outputs.build-output-dir }} -name bnetserver -type f -perm -u+x | head -1)" --version
