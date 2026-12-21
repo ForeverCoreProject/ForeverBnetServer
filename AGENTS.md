@@ -24,3 +24,19 @@ in a `ForeverCoreProject/ForeverCore` tree and built there with `SERVERS=1`. The
 `.github/workflows/ci.yml` checks out `ForeverCore` at `main` (or `core_ref` on a manual run), puts this repository at
 `src/server/bnetserver`, builds the `bnetserver` target with warnings as errors and runs `bnetserver --version`.
 `no-blizzard-ip.yml` is the organization's required check. Push and read CI rather than building locally.
+
+## Release
+
+- **Releasing is release-please's.** Every push to `main` updates one standing pull request, `chore(main): release
+  X.Y.Z`, with the bump and the CHANGELOG.md section worked out from the Conventional Commit subjects since the last
+  release. **Merging it is the release, and only the maintainer merges it**: release-please tags `vX.Y.Z` and creates
+  the GitHub release with those notes; nothing is built or attached. ForeverCore builds the login server from the
+  commit it pins; pin a release's tagged commit. The first release is `v0.0.0` (`initial-version`), and the history
+  before release-please was set up (`bootstrap-sha`) is not in any changelog.
+- **PR titles are Conventional Commits** (`pr-title.yml` checks them): `feat(scope): …` is a minor bump while below
+  1.0, `fix: …` a patch, `feat!: …` breaking; `docs`/`ci`/`build`/`refactor`/`test`/`chore`/`style` are left out of the
+  changelog. The squash commit takes the PR title. A commit that reached `main` with another subject can be named for
+  release-please by a `BEGIN_COMMIT_OVERRIDE` … `END_COMMIT_OVERRIDE` block in its merged PR's body (messages
+  separated by a blank line; never write the opening marker anywhere else in a body).
+- Release-please runs as the organization's release GitHub App: `RELEASE_APP_CLIENT_ID` (variable) and
+  `RELEASE_APP_PRIVATE_KEY` (secret), both organization-wide, so its pull request triggers the checks.
