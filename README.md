@@ -1,6 +1,6 @@
 # ForeverBnetServer
 
-The login server of [TrinityForeverCore/ForeverCore](https://github.com/TrinityForeverCore/ForeverCore): `bnetserver`,
+The login server of [ForeverCoreProject/ForeverCore](https://github.com/ForeverCoreProject/ForeverCore): `bnetserver`,
 which signs players in (the REST login and the Battle.net RPC services) and hands them the realm list.
 
 ## How it fits together
@@ -9,8 +9,8 @@ This repository is the `src/server/bnetserver` folder of a ForeverCore checkout.
 and links the core's shared libraries:
 
 ```sh
-git clone https://github.com/TrinityForeverCore/ForeverCore.git
-git clone https://github.com/TrinityForeverCore/ForeverBnetServer.git ForeverCore/src/server/bnetserver
+git clone https://github.com/ForeverCoreProject/ForeverCore.git
+git clone https://github.com/ForeverCoreProject/ForeverBnetServer.git ForeverCore/src/server/bnetserver
 cmake -S ForeverCore -B build -DSERVERS=1
 cmake --build build --target bnetserver
 ```
