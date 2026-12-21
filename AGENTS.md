@@ -1,7 +1,7 @@
 # AGENTS.md — ForeverBnetServer
 
-The login server (`bnetserver`) of TrinityForeverCore, as its own repository: it is checked out at `src/server/bnetserver`
-in a `TrinityForeverCore/ForeverCore` tree and built there with `SERVERS=1`. The cross-tree agreements in
+The login server (`bnetserver`) of ForeverCoreProject, as its own repository: it is checked out at `src/server/bnetserver`
+in a `ForeverCoreProject/ForeverCore` tree and built there with `SERVERS=1`. The cross-tree agreements in
 `~/Developer/github.com/blairham/AGENTS.md` apply; this file adds what is specific to this repository.
 
 ## Layout rules

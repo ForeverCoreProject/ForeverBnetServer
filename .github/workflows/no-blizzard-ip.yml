@@ -1,5 +1,5 @@
-# Required in every TrinityForeverCore repository. Do not remove or rename it.
-# Enforces the hard rule: https://github.com/TrinityForeverCore/.github/blob/main/BLIZZARD_IP_POLICY.md
+# Required in every ForeverCoreProject repository. Do not remove or rename it.
+# Enforces the hard rule: https://github.com/ForeverCoreProject/.github/blob/main/BLIZZARD_IP_POLICY.md
 name: No Blizzard IP
 
 on:
@@ -14,4 +14,4 @@ permissions:
 jobs:
   no-blizzard-ip:
     name: No Blizzard IP
-    uses: TrinityForeverCore/.github/.github/workflows/no-blizzard-ip.yml@main
+    uses: ForeverCoreProject/.github/.github/workflows/no-blizzard-ip.yml@main

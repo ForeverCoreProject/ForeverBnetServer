@@ -1,4 +1,4 @@
-# Builds the login server the way it ships: TrinityForeverCore/ForeverCore with this repository at src/server/bnetserver.
+# Builds the login server the way it ships: ForeverCoreProject/ForeverCore with this repository at src/server/bnetserver.
 # CORE_REF picks the core commit; main by default.
 name: CI
 
@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       core_ref:
-        description: "TrinityForeverCore/ForeverCore ref to build against"
+        description: "ForeverCoreProject/ForeverCore ref to build against"
         default: main
 
 permissions:
@@ -24,7 +24,7 @@ jobs:
     - name: Check out core
       uses: actions/checkout@v7
       with:
-        repository: TrinityForeverCore/ForeverCore
+        repository: ForeverCoreProject/ForeverCore
         ref: ${{ env.CORE_REF }}
     # A core from before the split still carries its own copy of the folder
     - name: Clear the core's bnetserver folder
