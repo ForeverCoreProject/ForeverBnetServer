@@ -5,8 +5,8 @@ name: Release Please
 # the last release (each one a squash-merged PR title), works out the bump
 # (AGENTS.md) and writes the version's CHANGELOG.md section. Merging
 # that pull request is the release: release-please tags vX.Y.Z and creates the
-# GitHub release with those notes. There is nothing to attach: the tag is what
-# others pin.
+# GitHub release with those notes, and image.yml builds and pushes that
+# release's image, ghcr.io/<owner>/forever-bnetserver:vX.Y.Z.
 #
 # The token is a GitHub App's, not GITHUB_TOKEN: a pull request GITHUB_TOKEN
 # opens never triggers workflows, so the release PR's required checks would
@@ -29,6 +29,9 @@ jobs:
   release-please:
     name: Release PR
     runs-on: ubuntu-latest
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
     steps:
       - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         id: app
@@ -44,3 +47,14 @@ jobs:
           token: ${{ steps.app.outputs.token }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
+
+  image:
+    name: Image
+    needs: release-please
+    if: needs.release-please.outputs.release_created == 'true'
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/image.yml
+    with:
+      tag: ${{ needs.release-please.outputs.tag_name }}

@@ -30,8 +30,15 @@ in a `ForeverCoreProject/ForeverCore` tree and built there with `SERVERS=1`. The
 - **Releasing is release-please's.** Every push to `main` updates one standing pull request, `chore(main): release
   X.Y.Z`, with the bump and the CHANGELOG.md section worked out from the Conventional Commit subjects since the last
   release. **Merging it is the release, and only the maintainer merges it**: release-please tags `vX.Y.Z` and creates
-  the GitHub release with those notes; nothing is built or attached. ForeverCore builds the login server from the
-  commit it pins; pin a release's tagged commit. The first release is `v0.0.0` (`initial-version`), and the history
+  the GitHub release with those notes, and `image.yml` builds and pushes `ghcr.io/forevercoreproject/forever-bnetserver:vX.Y.Z`
+  (arm64, public). **The login server has its own versions**: a site pins `forever-bnetserver` by this repository's
+  release, apart from the world servers' ForeverCore releases. Its login server is shared by every realm group (live
+  and PTR alike), so a release here reaches live directly: there is no release candidate.
+- **The image is built in a ForeverCore tree**: `core.env`'s `FOREVERCORE_REF` names the core commit, this repository
+  goes at its `src/server/bnetserver`, and the core's `docker/Dockerfile` builds `--target bnetserver`. The image carries
+  that core's shared libraries and auth database updates: to ship a core change to the login server, move the pin
+  (a `fix`/`feat` PR) and release. Pin a ForeverCore release's tagged commit. To build a release's image again, run
+  `image.yml` by hand with its tag. The first release is `v0.0.0` (`initial-version`), and the history
   before release-please was set up (`bootstrap-sha`) is not in any changelog.
 - **PR titles are Conventional Commits** (`pr-title.yml` checks them): `feat(scope): …` is a minor bump while below
   1.0, `fix: …` a patch, `feat!: …` breaking; `docs`/`ci`/`build`/`refactor`/`test`/`chore`/`style` are left out of the
