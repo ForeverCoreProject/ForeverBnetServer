@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.0](https://github.com/ForeverCoreProject/ForeverBnetServer/compare/v0.0.0...v0.1.0) (2026-12-25)
+
+
+### Added
+
+* publish the login server's image, forever-bnetserver, on each release ([#5](https://github.com/ForeverCoreProject/ForeverBnetServer/issues/5)) ([f8c822a](https://github.com/ForeverCoreProject/ForeverBnetServer/commit/f8c822a71244cb2a8722a9672cee6149215e37fb))
+
 ## 0.0.0 (2026-12-22)
 
 
