@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.1](https://github.com/ForeverCoreProject/ForeverBnetServer/compare/v0.1.0...v0.1.1) (2026-12-26)
+
+
+### Fixed
+
+* a reconnecting client keeps the realm picked in the launcher ([#7](https://github.com/ForeverCoreProject/ForeverBnetServer/issues/7)) ([f44a683](https://github.com/ForeverCoreProject/ForeverBnetServer/commit/f44a683e8d61b4e86cea8be51287fed851c814f0))
+* build the login server in ForeverCore v0.1.47-rc.4 ([#9](https://github.com/ForeverCoreProject/ForeverBnetServer/issues/9)) ([ef56a6d](https://github.com/ForeverCoreProject/ForeverBnetServer/commit/ef56a6da8d743be8047264d2aa4bdae7b35bd5b3))
+
 ## [0.1.0](https://github.com/ForeverCoreProject/ForeverBnetServer/compare/v0.0.0...v0.1.0) (2026-12-25)
 
 
