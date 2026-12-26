@@ -240,10 +240,18 @@ uint32 Authentication::HandleGenerateAuthToken(Session* session, std::function<v
     LoginDatabasePreparedStatement* stmt = LoginDatabase.GetPreparedStatement(LOGIN_SEL_BNET_EXISTING_AUTHENTICATION_BY_ID);
     stmt->setUInt32(0, session->GetAccountId());
 
-    session->QueueQuery(LoginDatabase.AsyncQuery(stmt).WithPreparedCallback([sendResponse = std::move(sendResponse)](PreparedQueryResult result)
+    // the client logs on again with this token when it reconnects (a realm it could not reach, a realm change): the realm
+    // picked in the launcher goes behind it as behind the launcher's ticket, or that logon would no longer know it and the
+    // game would be handed whichever realm group it chose itself
+    uint32 pickedRealmId = session->GetPickedRealmId();
+    session->QueueQuery(LoginDatabase.AsyncQuery(stmt).WithPreparedCallback([sendResponse = std::move(sendResponse), pickedRealmId](PreparedQueryResult result)
     {
         // just send existing credentials back (not the best but it works for now with them being stored in db)
-        sendResponse((*result)[0].GetStringView());
+        std::string_view ticket = (*result)[0].GetStringView();
+        if (pickedRealmId)
+            sendResponse(Trinity::StringFormat("{}-{}", ticket, pickedRealmId));
+        else
+            sendResponse(ticket);
     }));
 
     return ERROR_OK;
